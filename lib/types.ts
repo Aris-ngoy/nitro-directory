@@ -1,0 +1,58 @@
+export type DirectoryEntry = {
+  githubUrl: string;
+  npmPkg?: string;
+  ios?: boolean;
+  android?: boolean;
+  dev?: boolean;
+};
+
+export type EnrichedEntry = DirectoryEntry & {
+  version?: string;
+  description?: string | null;
+  license?: string | { type?: string };
+  homepage?: string;
+  repository?: string | { type?: string; url?: string; directory?: string };
+  stars: number;
+  forks: number;
+  openIssues: number;
+  watchers: number;
+  createdAt: string;
+  updatedAt: string;
+  pushedAt: string | null;
+  archived: boolean;
+  npmDownloads?: { lastWeek: number; lastMonth: number } | null;
+};
+
+export type GitHubRepository = {
+  name: string;
+  description: string | null;
+  default_branch: string;
+  stargazers_count: number;
+  forks_count: number;
+  open_issues_count: number;
+  subscribers_count: number;
+  created_at: string;
+  updated_at: string;
+  pushed_at: string | null;
+  archived: boolean;
+  html_url: string;
+};
+
+export type GitHubContent = {
+  content: string;
+  encoding: string;
+};
+
+export type PackageMetadata = {
+  name?: string;
+  version?: string;
+  description?: string;
+  license?: string | { type?: string };
+  homepage?: string;
+  repository?: string | { type?: string; url?: string; directory?: string };
+};
+
+export type DownloadsResponse = {
+  downloads?: number | Array<{ downloads: number }>;
+  error?: string;
+};

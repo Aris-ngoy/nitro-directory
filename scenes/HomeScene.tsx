@@ -39,7 +39,7 @@ export default function HomeScene() {
           <GridJoiner className="bottom-0 left-0 -translate-x-1/2 translate-y-1/2" />
           <GridJoiner className="right-0 bottom-0 translate-x-1/2 translate-y-1/2" />
         </section>
-        <section className="scroll-mt-6 pt-2.5 pb-12" />
+        <section className="px-6 py-8" />
       </main>
       <Footer />
     </div>

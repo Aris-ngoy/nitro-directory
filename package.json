@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "oxlint && oxfmt --check",
     "lint:fix": "oxlint --fix && oxfmt",
-    "typecheck": "bun check"
+    "typecheck": "bun check",
+    "data:update": "bun run scripts/update-data.ts"
   },
   "dependencies": {
     "@floating-ui/react": "^0.27.20",

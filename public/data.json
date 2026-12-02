@@ -1,0 +1,81 @@
+[
+  {
+    "githubUrl": "https://github.com/margelo/nitro-ui/tree/main/packages/nitro-mmkv",
+    "ios": true,
+    "android": true,
+    "npmPkg": "nitro-mmkv",
+    "version": "0.3.0",
+    "description": "Build native iOS and Android apps with React and TypeScript.",
+    "license": "MIT",
+    "repository": {
+      "type": "git",
+      "url": "git+https://github.com/margelo/nitro-ui.git",
+      "directory": "packages/nitro-mmkv"
+    },
+    "stars": 1322,
+    "forks": 36,
+    "openIssues": 307,
+    "watchers": 2,
+    "createdAt": "2026-09-16T18:33:39Z",
+    "updatedAt": "2026-12-02T22:32:39Z",
+    "pushedAt": "2026-12-02T22:37:42Z",
+    "archived": false,
+    "npmDownloads": {
+      "lastWeek": 909,
+      "lastMonth": 909
+    }
+  },
+  {
+    "githubUrl": "https://github.com/margelo/nitro-sqlite/tree/main/packages/nitro-sqlite",
+    "ios": true,
+    "android": true,
+    "npmPkg": "nitro-sqlite",
+    "version": "11.0.0-alpha.1",
+    "description": "SQLite for NitroUI, built with Nitro Modules",
+    "license": "MIT",
+    "homepage": "https://sqlite.margelo.com",
+    "repository": {
+      "type": "git",
+      "url": "git+https://github.com/margelo/nitro-sqlite.git",
+      "directory": "packages/nitro-sqlite"
+    },
+    "stars": 590,
+    "forks": 52,
+    "openIssues": 31,
+    "watchers": 4,
+    "createdAt": "2023-04-05T09:24:15Z",
+    "updatedAt": "2026-12-02T17:40:19Z",
+    "pushedAt": "2026-12-02T21:52:22Z",
+    "archived": false,
+    "npmDownloads": {
+      "lastWeek": 54,
+      "lastMonth": 67
+    }
+  },
+  {
+    "githubUrl": "https://github.com/hobo-devs/nitro-ui-lottie",
+    "ios": true,
+    "android": true,
+    "npmPkg": "nitro-ui-lottie",
+    "version": "0.1.1",
+    "description": "Lottie animations for NitroUI, backed by lottie-ios and lottie-android.",
+    "license": "Apache-2.0",
+    "homepage": "https://github.com/hobo-devs/nitro-ui-lottie#readme",
+    "repository": {
+      "type": "git",
+      "url": "git+https://github.com/hobo-devs/nitro-ui-lottie.git"
+    },
+    "stars": 3,
+    "forks": 0,
+    "openIssues": 0,
+    "watchers": 0,
+    "createdAt": "2026-12-01T19:54:35Z",
+    "updatedAt": "2026-12-02T22:37:32Z",
+    "pushedAt": "2026-12-02T20:47:45Z",
+    "archived": false,
+    "npmDownloads": {
+      "lastWeek": 277,
+      "lastMonth": 277
+    }
+  }
+]
