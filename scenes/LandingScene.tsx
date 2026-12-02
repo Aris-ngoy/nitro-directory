@@ -35,6 +35,7 @@ export default function LandingScene() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 bg-[url('/bg.webp')] bg-contain bg-bottom bg-no-repeat opacity-10"
         />
+        <div className="to-paper/90 absolute inset-0 z-10 bg-linear-to-b from-transparent from-70%" />
         <h1 className="relative z-10 font-serif text-5xl font-semibold tracking-wide">
           NitroUI <span className="text-muted">Directory</span>
         </h1>

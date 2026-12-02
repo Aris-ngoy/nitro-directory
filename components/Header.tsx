@@ -1,5 +1,6 @@
 import { CircleHalfIcon, GithubLogoIcon, MoonIcon, SunIcon } from '@phosphor-icons/react/ssr';
 
+import GridJoiner from '~/components/GridJoiner';
 import { CONTENT_WRAPPER_CLASSES, FOCUS_ACTIVE_CLASSES } from '~/lib/style';
 import { toggleTheme } from '~/lib/theme';
 import { tw } from '~/lib/utils';
@@ -9,7 +10,7 @@ export default function Header() {
     <header
       id="top"
       className={tw(
-        'border-rule flex h-18 items-center justify-between border border-t-0',
+        'border-rule relative flex h-18 items-center justify-between border border-t-0',
         'max-sm:h-15.5',
         CONTENT_WRAPPER_CLASSES
       )}>
@@ -52,6 +53,8 @@ export default function Header() {
           GitHub
         </a>
       </div>
+      <GridJoiner className="bottom-0 left-0 -translate-x-1/2 translate-y-1/2" />
+      <GridJoiner className="right-0 bottom-0 translate-x-1/2 translate-y-1/2" />
     </header>
   );
 }

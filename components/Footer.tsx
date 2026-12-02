@@ -1,5 +1,6 @@
 import { ArrowUpRightIcon } from '@phosphor-icons/react/ssr';
 
+import GridJoiner from '~/components/GridJoiner';
 import NitroUILogo from '~/components/NitroUILogo';
 import { CONTENT_WRAPPER_CLASSES, FOCUS_ACTIVE_CLASSES } from '~/lib/style';
 import { tw } from '~/lib/utils';
@@ -8,7 +9,7 @@ export default function Footer() {
   return (
     <footer
       className={tw(
-        'border-rule text-muted grid min-h-16 grid-cols-3 items-center gap-x-5 gap-y-2 border border-b-0',
+        'border-rule text-muted relative grid min-h-16 grid-cols-3 items-center gap-x-5 gap-y-2 border border-b-0',
         'max-sm:grid-cols-1 max-sm:py-4 max-sm:text-center max-sm:text-[10px]',
         CONTENT_WRAPPER_CLASSES
       )}>
@@ -39,6 +40,8 @@ export default function Footer() {
         If we missed your work, feel free to submit a PR.
         <ArrowUpRightIcon size={13} className="text-muted/80 group-hover:text-pencil/80 shrink-0 max-sm:hidden" />
       </a>
+      <GridJoiner className="top-0 left-0 -translate-x-1/2 -translate-y-1/2" />
+      <GridJoiner className="top-0 right-0 translate-x-1/2 -translate-y-1/2" />
     </footer>
   );
 }
