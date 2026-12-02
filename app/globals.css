@@ -4,7 +4,7 @@
 
 :root {
   --font-display: var(--font-hedvig-letters-serif), Georgia, serif;
-  --font-body: var(--font-geist), Arial, sans-serif;
+  --font-body: var(--font-dm-sans), Arial, sans-serif;
 
   color-scheme: light;
   --paper: rgb(243, 240, 232);

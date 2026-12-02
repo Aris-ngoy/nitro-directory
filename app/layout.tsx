@@ -1,11 +1,11 @@
 import './globals.css';
 
 import { type Metadata } from 'next';
-import { Geist, Hedvig_Letters_Serif } from 'next/font/google';
+import { DM_Sans, Hedvig_Letters_Serif } from 'next/font/google';
 import { type PropsWithChildren } from 'react';
 
-const geist = Geist({
-  variable: '--font-geist',
+const dmSans = DM_Sans({
+  variable: '--font-dm-sans',
   subsets: ['latin'],
 });
 
@@ -26,7 +26,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
   return (
     <html
       lang="en"
-      className={`${geist.variable} ${hedvigLettersSerif.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${hedvigLettersSerif.variable} h-full antialiased`}
       suppressHydrationWarning>
       <head>
         <script

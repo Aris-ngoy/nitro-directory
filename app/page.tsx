@@ -1,5 +1,5 @@
-import HomeScene from '~/scenes/HomeScene';
+import LandingScene from '~/scenes/LandingScene';
 
 export default function Home() {
-  return <HomeScene />;
+  return <LandingScene />;
 }
