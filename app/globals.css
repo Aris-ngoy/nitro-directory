@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root {
+  --font-display: var(--font-hedvig-letters-serif), Georgia, serif;
+  --font-body: var(--font-geist), Arial, sans-serif;
+
+  color-scheme: light;
+  --paper: rgb(243, 240, 232);
+  --paper-raised: rgb(250, 248, 243);
+  --ink: oklab(0.294962 0.0251985 0.0212134 / 0.9);
+  --muted: rgb(122, 104, 94);
+  --rule: rgb(228, 213, 200);
+  --pencil: rgb(255, 122, 51);
+  --active: oklab(0.601753 0.146386 0.121385 / 0.1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: rgb(26, 18, 14);
+  --paper-raised: rgb(34, 24, 15);
+  --ink: #f5f3ed;
+  --muted: rgb(179, 163, 150);
+  --rule: rgb(58, 42, 34);
+  --pencil: rgb(255, 122, 51);
+  --active: oklab(0.725013 0.127401 0.128744 / 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --paper: rgb(26, 18, 14);
+    --paper-raised: rgb(34, 24, 15);
+    --ink: #f5f3ed;
+    --muted: rgb(179, 163, 150);
+    --rule: rgb(58, 42, 34);
+    --pencil: rgb(255, 122, 51);
+    --active: oklab(0.725013 0.127401 0.128744 / 0.1);
+  }
+}
+
+@theme inline {
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-pencil: var(--pencil);
+  --color-active: var(--active);
+  --font-sans: var(--font-body);
+  --font-slab: var(--font-display);
+}
+
+html {
+  @apply bg-paper text-ink min-h-full scroll-smooth;
+  scrollbar-color: var(--muted) var(--paper);
+  scrollbar-gutter: stable;
+}
+
+.theme-toggle-icon {
+  @apply hidden;
+}
+
+:root[data-theme-mode='automatic'] .theme-toggle-icon-automatic,
+:root[data-theme-mode='light'] .theme-toggle-icon-dark,
+:root[data-theme-mode='dark'] .theme-toggle-icon-light {
+  @apply block;
+}
+
+:root[data-theme-changing],
+:root[data-theme-changing] * {
+  transition: none !important;
+}
+
+@layer base {
+  button,
+  a,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* A11Y */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

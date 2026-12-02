@@ -1,0 +1,54 @@
+import './globals.css';
+
+import { type Metadata } from 'next';
+import { Geist, Hedvig_Letters_Serif } from 'next/font/google';
+import { type PropsWithChildren } from 'react';
+
+const geist = Geist({
+  variable: '--font-geist',
+  subsets: ['latin'],
+});
+
+const hedvigLettersSerif = Hedvig_Letters_Serif({
+  variable: '--font-hedvig-letters-serif',
+  subsets: ['latin'],
+});
+
+export const metadata: Metadata = {
+  title: 'Nitro Directory',
+  description: '',
+  icons: {
+    icon: './favicon.svg',
+  },
+};
+
+export default function RootLayout({ children }: PropsWithChildren) {
+  return (
+    <html
+      lang="en"
+      className={`${geist.variable} ${hedvigLettersSerif.variable} h-full antialiased`}
+      suppressHydrationWarning>
+      <head>
+        <script
+          id="theme-init"
+          dangerouslySetInnerHTML={{
+            __html: `try {
+              const savedMode = localStorage.getItem('lichess-papers-theme');
+              const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+              const mode = ['automatic', 'light', 'dark'].includes(savedMode) ? savedMode : 'automatic';
+              document.documentElement.dataset.themeMode = mode;
+              document.documentElement.dataset.theme = mode === 'automatic' ? (prefersDark ? 'dark' : 'light') : mode;
+            } catch {
+              document.documentElement.dataset.themeMode = 'automatic';
+              document.documentElement.dataset.theme =
+                matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }`,
+          }}
+        />
+      </head>
+      <body className="bg-paper text-ink selection:text-ink flex min-h-full flex-col font-sans selection:bg-[#d9b8a7cc] dark:selection:bg-[#d9b8a755]">
+        {children}
+      </body>
+    </html>
+  );
+}
