@@ -1,5 +1,6 @@
 import { CircleHalfIcon, GithubLogoIcon, MoonIcon, SunIcon } from '@phosphor-icons/react/ssr';
 
+import DirectoryLogo from '~/components/DirectoryLogo';
 import GridJoiner from '~/components/GridJoiner';
 import { CONTENT_WRAPPER_CLASSES, FOCUS_ACTIVE_CLASSES } from '~/lib/style';
 import { toggleTheme } from '~/lib/theme';
@@ -16,14 +17,17 @@ export default function Header() {
       )}>
       <a
         className={tw(
-          'text-ink rounded-sm font-serif text-2xl font-medium',
+          'text-ink inline-flex items-center gap-3 rounded-sm font-serif text-2xl font-medium',
           'max-sm:text-base',
           FOCUS_ACTIVE_CLASSES,
           'focus-visible:outline-offset-4'
         )}
         href="https://nitro.directory"
         aria-label="Nitro Directory">
-        NitroUI <span className="text-muted">Directory</span>
+        <DirectoryLogo />
+        <span>
+          NitroUI <span className="text-muted">Directory</span>
+        </span>
       </a>
       <div className="flex items-center gap-3">
         <button

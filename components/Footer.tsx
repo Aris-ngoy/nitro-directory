@@ -25,7 +25,7 @@ export default function Footer() {
         href="https://nitro-ui.com"
         target="_blank"
         rel="noopener noreferrer"
-        className={tw('text-ink mx-auto rounded-sm', FOCUS_ACTIVE_CLASSES)}>
+        className={tw('text-ink mx-auto rounded-sm transition-opacity hover:opacity-80', FOCUS_ACTIVE_CLASSES)}>
         <NitroUILogo />
       </a>
       <a
@@ -33,7 +33,7 @@ export default function Footer() {
         target="_blank"
         rel="noopener noreferrer"
         className={tw(
-          'group inline-flex items-center gap-0.5 justify-self-end rounded-sm text-xs',
+          'group inline-flex items-center gap-0.5 justify-self-end rounded-sm text-xs font-light',
           'hover:text-pencil',
           FOCUS_ACTIVE_CLASSES
         )}>

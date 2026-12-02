@@ -13,6 +13,8 @@
   --muted: rgb(122, 104, 94);
   --rule: rgb(228, 213, 200);
   --pencil: rgb(255, 122, 51);
+  --pencil-primary: rgb(255, 90, 11);
+  --pencil-muted: rgb(224, 176, 122);
   --active: oklab(0.601753 0.146386 0.121385 / 0.1);
 }
 
@@ -24,6 +26,8 @@
   --muted: rgb(179, 163, 150);
   --rule: rgb(58, 42, 34);
   --pencil: rgb(255, 122, 51);
+  --pencil-primary: rgb(255, 90, 11);
+  --pencil-muted: rgb(224, 176, 122);
   --active: oklab(0.725013 0.127401 0.128744 / 0.1);
 }
 
@@ -36,6 +40,8 @@
     --muted: rgb(179, 163, 150);
     --rule: rgb(58, 42, 34);
     --pencil: rgb(255, 122, 51);
+    --pencil-primary: rgb(255, 90, 11);
+    --pencil-muted: rgb(224, 176, 122);
     --active: oklab(0.725013 0.127401 0.128744 / 0.1);
   }
 }
@@ -49,6 +55,8 @@
   --color-muted: var(--muted);
   --color-rule: var(--rule);
   --color-pencil: var(--pencil);
+  --color-pencil-primary: var(--pencil-primary);
+  --color-pencil-muted: var(--pencil-muted);
   --color-active: var(--active);
   --font-sans: var(--font-body);
   --font-slab: var(--font-display);
