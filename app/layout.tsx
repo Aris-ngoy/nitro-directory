@@ -15,7 +15,7 @@ const hedvigLettersSerif = Hedvig_Letters_Serif({
 });
 
 export const metadata: Metadata = {
-  title: 'Nitro Directory',
+  title: 'NitroUI Directory',
   description: '',
   icons: {
     icon: './favicon.svg',

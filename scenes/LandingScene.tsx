@@ -28,7 +28,7 @@ export default function LandingScene() {
     <div className="flex min-h-screen flex-col">
       <main
         className={tw(
-          'border-rule relative isolate flex flex-1 items-center justify-center border-x pb-[33dvh]',
+          'from-paper-raised to-paper border-rule relative isolate flex flex-1 items-center justify-center border-x bg-linear-to-b to-60% pb-[33dvh]',
           CONTENT_WRAPPER_CLASSES
         )}>
         <div
@@ -36,7 +36,7 @@ export default function LandingScene() {
           className="pointer-events-none absolute inset-0 z-0 bg-[url('/bg.webp')] bg-contain bg-bottom bg-no-repeat opacity-10"
         />
         <h1 className="relative z-10 font-serif text-5xl font-semibold tracking-wide">
-          nitroUI <span className="text-muted">Directory</span>
+          NitroUI <span className="text-muted">Directory</span>
         </h1>
       </main>
     </div>

@@ -22,7 +22,7 @@ export default function Header() {
         )}
         href="https://nitro.directory"
         aria-label="Nitro Directory">
-        nitroUI <span className="text-muted">Directory</span>
+        NitroUI <span className="text-muted">Directory</span>
       </a>
       <div className="flex items-center gap-3">
         <button
