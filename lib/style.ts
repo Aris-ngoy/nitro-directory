@@ -1,7 +1,7 @@
 import { tw } from '~/lib/utils';
 
 export const CONTENT_WRAPPER_CLASSES = tw(
-  'mx-auto w-[calc(100%-48px)] max-w-[1280px] px-6 max-lg:w-[calc(100%-40px)] max-sm:w-[calc(100%-36px)]'
+  'mx-auto w-[calc(100%-48px)] max-w-[1280px] px-8 max-lg:w-[calc(100%-40px)] max-sm:w-[calc(100%-36px)]'
 );
 
 export const FOCUS_ACTIVE_CLASSES = tw(

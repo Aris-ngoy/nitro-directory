@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import Footer from '~/components/Footer';
 import GridJoiner from '~/components/GridJoiner';
 import Header from '~/components/Header';
+import LibrariesList from '~/components/LibrariesList';
 import { CONTENT_WRAPPER_CLASSES } from '~/lib/style';
 import { applyTheme } from '~/lib/theme';
 import { tw } from '~/lib/utils';
@@ -39,7 +40,7 @@ export default function HomeScene() {
           <GridJoiner className="bottom-0 left-0 -translate-x-1/2 translate-y-1/2" />
           <GridJoiner className="right-0 bottom-0 translate-x-1/2 translate-y-1/2" />
         </section>
-        <section className="px-6 py-8" />
+        <LibrariesList />
       </main>
       <Footer />
     </div>

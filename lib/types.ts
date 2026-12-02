@@ -1,3 +1,5 @@
+import { type Icon } from '@phosphor-icons/react';
+
 export type DirectoryEntry = {
   githubUrl: string;
   npmPkg?: string;
@@ -55,4 +57,12 @@ export type PackageMetadata = {
 export type DownloadsResponse = {
   downloads?: number | Array<{ downloads: number }>;
   error?: string;
+};
+
+export type LibraryMetric = {
+  label: string;
+  value: string;
+  Icon: Icon;
+  href?: string;
+  small?: boolean;
 };
