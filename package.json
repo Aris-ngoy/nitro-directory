@@ -9,6 +9,7 @@
     "lint": "oxlint && oxfmt --check",
     "lint:fix": "oxlint --fix && oxfmt",
     "typecheck": "bun check",
+    "data:validate": "bun run scripts/validate-data.ts",
     "data:update": "bun run scripts/update-data.ts"
   },
   "dependencies": {
@@ -25,6 +26,7 @@
     "@types/bun": "^1.4.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "ajv": "^8.20.0",
     "babel-plugin-react-compiler": "1.0.0",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",

@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "NitroUI Libraries",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "githubUrl": {
+        "type": "string",
+        "title": "Package GitHub repository URL",
+        "pattern": "^(https?://)?(www\\.)?github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(/tree/[A-Za-z0-9_.@%\\-/]+)?/?$"
+      },
+      "npmPkg": {
+        "type": "string",
+        "title": "Package name in the npm registry (mostly for scoped packages)",
+        "pattern": "^(@[a-z0-9-~][a-z0-9-._~]*/)?[a-z0-9-~][a-z0-9-._~]*$"
+      },
+      "ios": {
+        "type": "boolean",
+        "title": "Package supports iOS",
+        "default": false
+      },
+      "android": {
+        "type": "boolean",
+        "title": "Package supports Android",
+        "default": false
+      },
+      "dev": {
+        "type": "boolean",
+        "title": "Package is a Development Tool (should be installed as `devDependency` or used via `npx/bunx`)",
+        "default": false
+      }
+    },
+    "required": ["githubUrl"],
+    "additionalProperties": false
+  }
+}

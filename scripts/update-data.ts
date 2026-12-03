@@ -1,6 +1,3 @@
-import { mkdir } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
-
 import {
   DirectoryEntry,
   DownloadsResponse,
@@ -10,9 +7,8 @@ import {
   PackageMetadata,
 } from '~/lib/types';
 
-const root = resolve(import.meta.dir, '..');
-const inputPath = resolve(root, 'nitroui-libraries.json5');
-const outputPath = resolve(root, 'public', 'data.json');
+const inputPath = `${import.meta.dir}/../nitroui-libraries.json5`;
+const outputPath = `${import.meta.dir}/../public/data.json`;
 
 async function readEntries(): Promise<DirectoryEntry[]> {
   const parsed: unknown = Bun.JSON5.parse(await Bun.file(inputPath).text());
@@ -145,7 +141,7 @@ async function enrichEntry(entry: DirectoryEntry): Promise<EnrichedEntry> {
     const packageMetadata = await fetchPackageMetadata(owner, repo, ref || repository.default_branch, packagePath);
     const npmPkg = typeof entry.npmPkg === 'string' ? entry.npmPkg : packageMetadata.name;
 
-    let npmDownloads: { lastWeek: number; lastMonth: number } | null | undefined;
+    let npmDownloads: EnrichedEntry['npmDownloads'] | undefined;
 
     if (npmPkg) {
       const [lastWeek, lastMonth] = await Promise.all([
@@ -186,7 +182,6 @@ async function main() {
   const entries = await readEntries();
   const enrichedEntries = await Promise.all(entries.map(enrichEntry));
 
-  await mkdir(dirname(outputPath), { recursive: true });
   await Bun.write(outputPath, `${JSON.stringify(enrichedEntries, null, 2)}\n`);
   console.log(`Updated ${outputPath} with ${enrichedEntries.length} entries.`);
 }

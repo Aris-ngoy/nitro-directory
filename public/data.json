@@ -12,13 +12,13 @@
       "url": "git+https://github.com/margelo/nitro-ui.git",
       "directory": "packages/nitro-mmkv"
     },
-    "stars": 1322,
-    "forks": 36,
-    "openIssues": 307,
+    "stars": 1431,
+    "forks": 40,
+    "openIssues": 316,
     "watchers": 2,
     "createdAt": "2026-09-16T18:33:39Z",
-    "updatedAt": "2026-12-02T22:32:39Z",
-    "pushedAt": "2026-12-02T22:37:42Z",
+    "updatedAt": "2026-12-03T08:59:02Z",
+    "pushedAt": "2026-12-03T02:00:57Z",
     "archived": false,
     "npmDownloads": {
       "lastWeek": 909,
@@ -65,12 +65,12 @@
       "type": "git",
       "url": "git+https://github.com/hobo-devs/nitro-ui-lottie.git"
     },
-    "stars": 3,
+    "stars": 4,
     "forks": 0,
     "openIssues": 0,
     "watchers": 0,
     "createdAt": "2026-12-01T19:54:35Z",
-    "updatedAt": "2026-12-02T22:37:32Z",
+    "updatedAt": "2026-12-03T07:11:50Z",
     "pushedAt": "2026-12-02T20:47:45Z",
     "archived": false,
     "npmDownloads": {
