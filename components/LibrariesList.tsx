@@ -17,7 +17,7 @@ export default function LibrariesList() {
     isLoading,
     mutate,
   } = useSWR<EnrichedEntry[]>('/api/data', async (url: string) => {
-    const response = await fetch(url);
+    const response = await fetch(url, { cache: 'no-store' });
 
     if (!response.ok) {
       throw new Error(`Failed to load package data (${response.status})`);
@@ -64,7 +64,7 @@ export default function LibrariesList() {
         </div>
       ) : libraries && libraries.length > 0 ? (
         <div className="grid gap-3.5">
-          {libraries.map(library => (
+          {libraries.sort((a, b) => (b.npmDownloads?.lastMonth ?? 0) - (a.npmDownloads?.lastMonth ?? 0)).map(library => (
             <LibraryTile key={library.githubUrl} library={library} />
           ))}
         </div>
