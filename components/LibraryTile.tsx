@@ -4,13 +4,14 @@ import {
   DownloadSimpleIcon,
   GitForkIcon,
   GithubLogoIcon,
+  GlobeIcon,
   StarIcon,
 } from '@phosphor-icons/react/ssr';
 
 import ExternalLink from '~/components/ExternalLink';
 import LibraryBadge from '~/components/LibraryBadge';
 import { type EnrichedEntry, type LibraryMetric } from '~/lib/types';
-import { tw } from '~/lib/utils';
+import { isRepositoryOrReadmeUrl, tw } from '~/lib/utils';
 
 const countFormatter = new Intl.NumberFormat('en-US');
 const dateFormatter = new Intl.DateTimeFormat('en-US', {
@@ -25,6 +26,11 @@ type Props = {
 export default function LibraryTile({ library }: Props) {
   const name = library.npmPkg ?? library.githubUrl.split('/').filter(Boolean).at(-1);
   const license = typeof library.license === 'string' ? library.license : library.license?.type;
+  const repositoryUrl = typeof library.repository === 'string' ? library.repository : library.repository?.url;
+  const websiteUrl =
+    library.homepage && !isRepositoryOrReadmeUrl(library.homepage, [library.githubUrl, repositoryUrl])
+      ? library.homepage
+      : undefined;
 
   const metrics = [
     library.npmDownloads && {
@@ -69,6 +75,18 @@ export default function LibraryTile({ library }: Props) {
             <>
               <span className="text-muted opacity-40">•</span>
               <span className="text-muted font-mono text-xs">{library.version}</span>
+            </>
+          )}
+          {websiteUrl && (
+            <>
+              <span className="text-muted opacity-40">•</span>
+              <ExternalLink
+                href={websiteUrl}
+                ariaLabel={`Visit ${name} website`}
+                className="text-muted inline-flex items-center gap-1 text-xs font-light decoration-[0.5px]">
+                <GlobeIcon className="text-muted shrink-0" aria-hidden="true" />
+                Website
+              </ExternalLink>
             </>
           )}
           <div className="text-muted ml-auto flex items-center gap-1 text-xs font-light">
