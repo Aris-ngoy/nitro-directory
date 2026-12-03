@@ -45,7 +45,7 @@ export default function LibrariesList({ query, onQueryChange }: Props) {
   const filteredCount = filteredLibraries?.length ?? 0;
 
   return (
-    <section aria-labelledby="libraries-heading" className="px-8 py-6">
+    <section aria-labelledby="libraries-heading" className="px-8 py-6 max-sm:px-5">
       <div className="mb-4 flex items-baseline justify-between gap-4">
         <h2 id="libraries-heading" className="text-muted font-serif text-xl font-medium">
           Packages list

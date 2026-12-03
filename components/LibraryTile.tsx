@@ -61,7 +61,7 @@ export default function LibraryTile({ library }: Props) {
   return (
     <article className="bg-paper-raised border-rule grid min-w-0 border sm:grid-cols-[minmax(0,1fr)_220px]">
       <div className="flex min-w-0 flex-col gap-3 px-5 py-4 max-sm:px-4 max-sm:py-3">
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_auto]">
           <h3 className="font-serif text-lg leading-tight font-medium">
             <ExternalLink
               href={library.githubUrl}
@@ -71,27 +71,29 @@ export default function LibraryTile({ library }: Props) {
               <GithubLogoIcon size={16} className="text-muted shrink-0" aria-hidden="true" />
             </ExternalLink>
           </h3>
-          {library.version && (
-            <>
-              <span className="text-muted opacity-40">•</span>
-              <span className="text-muted font-mono text-xs">{library.version}</span>
-            </>
+          {(library.version || websiteUrl) && (
+            <div className="flex items-center gap-x-2.5 max-sm:col-span-2 max-sm:row-start-2">
+              <span className="text-muted opacity-40 max-sm:hidden">•</span>
+              {library.version && <span className="text-muted font-mono text-xs">{library.version}</span>}
+              {library.version && websiteUrl && <span className="text-muted opacity-40">•</span>}
+              {websiteUrl && (
+                <ExternalLink
+                  href={websiteUrl}
+                  ariaLabel={`Visit ${name} website`}
+                  className="text-muted inline-flex items-center gap-1 text-xs font-light decoration-[0.5px]">
+                  <GlobeIcon className="text-muted shrink-0" aria-hidden="true" />
+                  Website
+                </ExternalLink>
+              )}
+            </div>
           )}
-          {websiteUrl && (
-            <>
-              <span className="text-muted opacity-40">•</span>
-              <ExternalLink
-                href={websiteUrl}
-                ariaLabel={`Visit ${name} website`}
-                className="text-muted inline-flex items-center gap-1 text-xs font-light decoration-[0.5px]">
-                <GlobeIcon className="text-muted shrink-0" aria-hidden="true" />
-                Website
-              </ExternalLink>
-            </>
-          )}
-          <div className="text-muted ml-auto flex items-center gap-1 text-xs font-light">
+          <div
+            className={tw(
+              'text-muted ml-auto flex items-center gap-1 text-xs font-light',
+              'max-sm:col-start-2 max-sm:row-start-1'
+            )}>
             <time dateTime={library.updatedAt}>{dateFormatter.format(new Date(library.updatedAt))}</time>
-            <CalendarDotsIcon className="text-muted shrink-0" aria-hidden="true" />{' '}
+            <CalendarDotsIcon className="text-muted shrink-0 max-sm:hidden" aria-hidden="true" />
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -101,7 +103,11 @@ export default function LibraryTile({ library }: Props) {
         </div>
         <p className="text-muted text-sm leading-6">{library.description || 'No description provided yet.'}</p>
       </div>
-      <dl className="border-rule flex h-full flex-col gap-1.5 self-start border-t px-4 py-4 sm:grid-cols-1 sm:content-center sm:border-t-0 sm:border-l sm:px-5">
+      <dl
+        className={tw(
+          'border-rule flex h-full flex-col gap-1.5 self-start border-l px-5 py-4',
+          'max-sm:border-t max-sm:border-l-0 max-sm:px-4'
+        )}>
         {metrics.map(metric => {
           const Icon = metric.Icon;
           return (

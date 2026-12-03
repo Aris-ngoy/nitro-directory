@@ -56,7 +56,7 @@ export default function HomeScene() {
   return (
     <div className="flex min-h-screen flex-col">
       <Header query={query} onQueryChange={updateQuery} />
-      <main className={tw('border-rule flex-1 border-x', CONTENT_WRAPPER_CLASSES, 'px-0')}>
+      <main className={tw('border-rule flex-1 border-x', CONTENT_WRAPPER_CLASSES, 'px-0 max-sm:px-0')}>
         <section className="border-rule relative flex flex-col gap-1 border-b px-6 py-8 text-center">
           <h1 className="font-serif text-3xl font-medium">NitroUI packages registry</h1>
           <h2 className="text-muted font-light">

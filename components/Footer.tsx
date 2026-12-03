@@ -9,7 +9,7 @@ export default function Footer() {
   return (
     <footer
       className={tw(
-        'border-rule text-muted relative grid min-h-16 grid-cols-3 items-center gap-x-5 gap-y-2 border border-b-0',
+        'border-rule text-muted relative grid min-h-16 grid-cols-3 items-center gap-x-5 gap-y-4 border border-b-0',
         'max-sm:grid-cols-1 max-sm:py-4 max-sm:text-center max-sm:text-[10px]',
         CONTENT_WRAPPER_CLASSES
       )}>
@@ -18,7 +18,7 @@ export default function Footer() {
         className={tw(
           'text-ink font-slab justify-self-start rounded-sm text-left text-sm font-medium transition-opacity',
           'hover:opacity-80',
-          'max-sm:text-center',
+          'max-sm:justify-self-center',
           FOCUS_ACTIVE_CLASSES
         )}>
         NitroUI <span className="text-muted">Directory</span>
@@ -37,6 +37,7 @@ export default function Footer() {
         className={tw(
           'group inline-flex items-center gap-0.5 justify-self-end rounded-sm text-xs font-light',
           'hover:text-pencil',
+          'max-sm:justify-self-center',
           FOCUS_ACTIVE_CLASSES
         )}>
         If we missed your work, feel free to submit a PR.
