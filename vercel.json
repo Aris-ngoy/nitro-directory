@@ -1,4 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "bun build:with-data"
+  "buildCommand": "bun build:with-data",
+  "schedules": {
+    "data-refresh": {
+      "schedule": "0 */3 * * *",
+      "path": "/api/cron/redeploy",
+      "requestMethod": "POST"
+    }
+  }
 }
