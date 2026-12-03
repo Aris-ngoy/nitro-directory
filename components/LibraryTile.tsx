@@ -63,13 +63,13 @@ export default function LibraryTile({ library }: Props) {
               rel="noopener noreferrer"
               aria-label={`Open ${name} on GitHub`}
               className={tw(
-                'group inline-flex items-center gap-2 rounded-sm',
-                'hover:text-pencil',
+                'decoration-pencil-muted inline-flex items-center gap-2 rounded-sm underline underline-offset-2 transition-colors',
+                'hover:decoration-pencil',
                 FOCUS_ACTIVE_CLASSES,
                 'focus-visible:outline-offset-2'
               )}>
               <span className="break-all">{name}</span>
-              <GithubLogoIcon size={16} className="text-muted group-hover:text-pencil shrink-0" aria-hidden="true" />
+              <GithubLogoIcon size={16} className="text-muted shrink-0" aria-hidden="true" />
             </a>
           </h3>
           {library.version && (
@@ -78,9 +78,9 @@ export default function LibraryTile({ library }: Props) {
               <span className="text-muted font-mono text-xs">{library.version}</span>
             </>
           )}
-          <div className="text-muted ml-auto flex items-center gap-1 text-xs">
-            <CalendarDotsIcon className="text-muted shrink-0" aria-hidden="true" />{' '}
+          <div className="text-muted ml-auto flex items-center gap-1 text-xs font-light">
             <time dateTime={library.updatedAt}>{dateFormatter.format(new Date(library.updatedAt))}</time>
+            <CalendarDotsIcon className="text-muted shrink-0" aria-hidden="true" />{' '}
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -88,17 +88,15 @@ export default function LibraryTile({ library }: Props) {
           {library.ios && <LibraryBadge label="iOS" />}
           {library.dev && <LibraryBadge label="Developer tool" />}
         </div>
-        <p className="text-muted max-w-3xl text-sm leading-6">
-          {library.description || 'No description provided yet.'}
-        </p>
+        <p className="text-muted text-sm leading-6">{library.description || 'No description provided yet.'}</p>
       </div>
       <dl className="border-rule flex h-full flex-col gap-1.5 self-start border-t px-4 py-4 sm:grid-cols-1 sm:content-center sm:border-t-0 sm:border-l sm:px-5">
         {metrics.map(metric => {
           const Icon = metric.Icon;
           return (
             <div key={metric.label} className="flex min-w-0 items-center justify-between">
-              <dt className="text-muted flex items-center text-[10px] tracking-wide uppercase">
-                {Icon && <Icon size={12} className="mr-1.5" aria-hidden="true" />}
+              <dt className="text-muted flex items-center gap-1.5 text-[10px] tracking-wide uppercase">
+                {Icon && <Icon size={12} aria-hidden="true" />}
                 {metric.label}
               </dt>
               <dd className={tw('text-ink text-sm font-medium tabular-nums', metric.small && 'text-xs')}>
@@ -109,7 +107,7 @@ export default function LibraryTile({ library }: Props) {
                     rel="noopener noreferrer"
                     aria-label={`View ${name} on npm`}
                     className={tw(
-                      'decoration-pencil-muted inline-flex items-center gap-1 rounded-sm underline underline-offset-2',
+                      'decoration-pencil-muted inline-flex items-center gap-1 rounded-sm underline underline-offset-2 transition-colors',
                       'hover:decoration-pencil',
                       FOCUS_ACTIVE_CLASSES,
                       'focus-visible:outline-offset-2'

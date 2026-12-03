@@ -17,8 +17,9 @@ export default function Header() {
       )}>
       <a
         className={tw(
-          'text-ink inline-flex items-center gap-3 rounded-sm font-serif text-2xl font-medium',
+          'text-ink inline-flex items-center gap-3 rounded-sm font-serif text-2xl font-medium transition-opacity',
           'max-sm:text-base',
+          'hover:opacity-80',
           FOCUS_ACTIVE_CLASSES,
           'focus-visible:outline-offset-4'
         )}
@@ -39,16 +40,28 @@ export default function Header() {
             'hover:text-pencil',
             FOCUS_ACTIVE_CLASSES
           )}>
-          <CircleHalfIcon size={20} className="theme-toggle-icon theme-toggle-icon-automatic" aria-hidden="true" />
-          <SunIcon size={20} className="theme-toggle-icon theme-toggle-icon-light" aria-hidden="true" />
-          <MoonIcon size={20} className="theme-toggle-icon theme-toggle-icon-dark" aria-hidden="true" />
+          <CircleHalfIcon
+            size={20}
+            className="theme-toggle-icon theme-toggle-icon-automatic transition-colors"
+            aria-hidden="true"
+          />
+          <SunIcon
+            size={20}
+            className="theme-toggle-icon theme-toggle-icon-light transition-colors"
+            aria-hidden="true"
+          />
+          <MoonIcon
+            size={20}
+            className="theme-toggle-icon theme-toggle-icon-dark transition-colors"
+            aria-hidden="true"
+          />
         </button>
         <a
           href="https://github.com/simek/nitro-directory"
           target="_blank"
           rel="noopener noreferrer"
           className={tw(
-            'text-muted inline-flex h-10 items-center gap-1.5 rounded-sm text-sm font-medium',
+            'text-muted inline-flex h-10 items-center gap-1.5 rounded-sm text-sm font-semibold transition-colors',
             'max-sm:text-xs',
             'hover:text-pencil',
             FOCUS_ACTIVE_CLASSES

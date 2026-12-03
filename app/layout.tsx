@@ -1,7 +1,7 @@
 import './globals.css';
 
 import { type Metadata } from 'next';
-import { DM_Sans, Hedvig_Letters_Serif } from 'next/font/google';
+import { Chivo_Mono, DM_Sans, Hedvig_Letters_Serif } from 'next/font/google';
 import { type PropsWithChildren } from 'react';
 
 const dmSans = DM_Sans({
@@ -11,6 +11,11 @@ const dmSans = DM_Sans({
 
 const hedvigLettersSerif = Hedvig_Letters_Serif({
   variable: '--font-hedvig-letters-serif',
+  subsets: ['latin'],
+});
+
+const chivoMono = Chivo_Mono({
+  variable: '--font-chivo-mono',
   subsets: ['latin'],
 });
 
@@ -26,7 +31,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} ${hedvigLettersSerif.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${hedvigLettersSerif.variable} ${chivoMono.variable} h-full antialiased`}
       suppressHydrationWarning>
       <head>
         <script
@@ -46,7 +51,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
           }}
         />
       </head>
-      <body className="bg-paper text-ink selection:text-ink flex min-h-full flex-col font-sans selection:bg-[#d9b8a7cc] dark:selection:bg-[#d9b8a755]">
+      <body className="bg-paper text-ink selection:text-ink flex min-h-full flex-col font-sans selection:bg-[#d9b8a7aa] dark:selection:bg-[#d9b8a755]">
         {children}
       </body>
     </html>

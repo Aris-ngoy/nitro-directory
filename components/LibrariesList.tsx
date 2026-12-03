@@ -29,15 +29,20 @@ export default function LibrariesList() {
   return (
     <section aria-labelledby="libraries-heading" className="px-8 py-6">
       <div className="mb-4 flex items-baseline justify-between gap-4">
-        <h2 id="libraries-heading" className="font-serif text-xl font-medium">
+        <h2 id="libraries-heading" className="text-muted font-serif text-xl font-medium">
           Packages list
         </h2>
         <p className="text-muted text-sm">
-          {libraries
-            ? `${countFormatter.format(libraries.length)} ${libraries.length === 1 ? 'package' : 'packages'}`
-            : error
-              ? 'Unavailable'
-              : 'Loading…'}
+          {libraries ? (
+            <span className="font-light">
+              <span className="font-semibold">{countFormatter.format(libraries.length)}</span>{' '}
+              {libraries.length === 1 ? 'package' : 'packages'}
+            </span>
+          ) : error ? (
+            'Unavailable'
+          ) : (
+            'Loading…'
+          )}
         </p>
       </div>
       {isLoading && !libraries ? (

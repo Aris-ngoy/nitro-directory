@@ -5,6 +5,7 @@
 :root {
   --font-display: var(--font-hedvig-letters-serif), Georgia, serif;
   --font-body: var(--font-dm-sans), Arial, sans-serif;
+  --font-mono: var(--font-chivo-mono), Menlo, monospace;
 
   color-scheme: light;
   --paper: rgb(243, 240, 232);

@@ -16,7 +16,9 @@ export default function Footer() {
       <a
         href="#top"
         className={tw(
-          'text-ink font-slab justify-self-start rounded-sm text-left text-sm font-medium max-sm:text-center',
+          'text-ink font-slab justify-self-start rounded-sm text-left text-sm font-medium transition-opacity',
+          'hover:opacity-80',
+          'max-sm:text-center',
           FOCUS_ACTIVE_CLASSES
         )}>
         NitroUI <span className="text-muted">Directory</span>
