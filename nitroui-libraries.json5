@@ -89,4 +89,14 @@
     android: true,
     dev: true,
   },
+  {
+    githubUrl: 'https://github.com/Aris-ngoy/nitroui-libraries/tree/main/packages/nitrowind',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/Aris-ngoy/nitroui-libraries/tree/main/packages/nitrowind-native',
+    ios: true,
+    android: true,
+  },
 ]
