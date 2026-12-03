@@ -13,6 +13,7 @@ import GridJoiner from '~/components/GridJoiner';
 import { CONTENT_WRAPPER_CLASSES, FOCUS_ACTIVE_CLASSES } from '~/lib/style';
 import { toggleTheme } from '~/lib/theme';
 import { tw } from '~/lib/utils';
+import KeyboardShortcut from '~/components/KeyboardShortcut';
 
 type Props = {
   query: string;
@@ -65,7 +66,7 @@ export default function Header({ query, onQueryChange }: Props) {
       </a>
       <div
         className={tw(
-          'group bg-paper-raised border-rule text-muted flex h-10 w-full min-w-0 items-center gap-2 rounded-sm border px-3',
+          'group bg-paper-raised border-rule text-muted flex h-10 w-full min-w-0 items-center gap-2 border px-3',
           'focus-within:border-pencil',
           'max-lg:col-span-2 max-lg:row-start-2 max-sm:h-9 max-sm:px-2'
         )}>
@@ -94,18 +95,16 @@ export default function Header({ query, onQueryChange }: Props) {
           />
           {!query && shortcutModifier && (
             <span className="text-muted pointer-events-none inline-flex shrink-0 items-center gap-1 font-mono text-[10px] select-none group-focus-within:hidden max-sm:hidden">
-              <kbd className="border-rule bg-paper min-w-5 rounded-sm border px-1 py-0.5 text-center">
-                {shortcutModifier}
-              </kbd>
-              <span aria-hidden="true" className="mb-px">
+              <KeyboardShortcut>{shortcutModifier}</KeyboardShortcut>
+              <span aria-hidden="true" className="mb-px opacity-50">
                 +
               </span>
-              <kbd className="border-rule bg-paper min-w-5 rounded-sm border px-1 py-0.5 text-center">K</kbd>
+              <KeyboardShortcut>K</KeyboardShortcut>
             </span>
           )}
           {(query || isSearchFocused) && (
             <span className="text-muted pointer-events-none hidden shrink-0 items-center gap-1 font-mono text-[10px] select-none sm:inline-flex">
-              <kbd className="border-rule bg-paper min-w-5 rounded-sm border px-1 py-0.5 text-center">Esc</kbd>
+              <KeyboardShortcut>Esc</KeyboardShortcut>
             </span>
           )}
         </label>
