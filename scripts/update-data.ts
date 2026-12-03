@@ -25,6 +25,39 @@ async function readEntries(): Promise<DirectoryEntry[]> {
   });
 }
 
+async function readChangedEntries(entries: DirectoryEntry[]): Promise<DirectoryEntry[]> {
+  const baseSha = process.env.GITHUB_BASE_SHA;
+
+  if (!baseSha) {
+    throw new Error('GITHUB_BASE_SHA is required when checking changed package entries');
+  }
+
+  if (/^0+$/.test(baseSha)) {
+    return entries;
+  }
+
+  const result = Bun.spawnSync(['git', 'show', `${baseSha}:nitroui-libraries.json5`]);
+  if (result.exitCode !== 0) {
+    throw new Error(`Failed to read nitroui-libraries.json5 at ${baseSha}: ${new TextDecoder().decode(result.stderr)}`);
+  }
+
+  const previousCatalog: unknown = Bun.JSON5.parse(new TextDecoder().decode(result.stdout));
+  if (!Array.isArray(previousCatalog)) {
+    throw new Error(`${baseSha}:nitroui-libraries.json5 must contain an array`);
+  }
+
+  const previousByUrl = new Map<string, string>();
+  for (const [index, entry] of previousCatalog.entries()) {
+    if (typeof entry !== 'object' || entry === null || !('githubUrl' in entry) || typeof entry.githubUrl !== 'string') {
+      throw new Error(`Entry ${index + 1} in ${baseSha}:nitroui-libraries.json5 must have a string githubUrl`);
+    }
+
+    previousByUrl.set(entry.githubUrl, JSON.stringify(entry));
+  }
+
+  return entries.filter(entry => previousByUrl.get(entry.githubUrl) !== JSON.stringify(entry));
+}
+
 function getRepositoryCoordinates(githubUrl: string) {
   const url = new URL(githubUrl.startsWith('http') ? githubUrl : `https://${githubUrl}`);
   const segments = url.pathname.split('/').filter(Boolean);
@@ -221,6 +254,11 @@ async function enrichEntry(entry: DirectoryEntry): Promise<EnrichedEntry> {
   try {
     const repository = await fetchRepository(owner, repo);
     const packageMetadata = await fetchPackageMetadata(owner, repo, ref || repository.default_branch, packagePath);
+
+    if (packageMetadata.private === true) {
+      throw new Error(`${owner}/${repo}${packagePath ? `/${packagePath}` : ''}/package.json is marked private`);
+    }
+
     const npmPkg = typeof entry.npmPkg === 'string' ? entry.npmPkg : packageMetadata.name;
 
     return {
@@ -248,8 +286,16 @@ async function enrichEntry(entry: DirectoryEntry): Promise<EnrichedEntry> {
 }
 
 async function main() {
+  const checkChanged = Bun.argv.includes('--check-changed');
   const entries = await readEntries();
-  const enrichedEntries = await Promise.all(entries.map(enrichEntry));
+  const entriesToFetch = checkChanged ? await readChangedEntries(entries) : entries;
+  const enrichedEntries = await Promise.all(entriesToFetch.map(enrichEntry));
+
+  if (checkChanged) {
+    console.log(`Validated ${enrichedEntries.length} changed package entries.`);
+    return;
+  }
+
   const npmPackages = enrichedEntries.flatMap(entry => (entry.npmPkg ? [entry.npmPkg] : []));
   const [lastWeekDownloads, lastMonthDownloads] = await Promise.all([
     fetchDownloads(npmPackages, 'last-week'),

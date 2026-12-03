@@ -49,6 +49,7 @@ export type PackageMetadata = {
   name?: string;
   version?: string;
   description?: string;
+  private?: boolean;
   license?: string | { type?: string };
   homepage?: string;
   repository?: string | { type?: string; url?: string; directory?: string };
