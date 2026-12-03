@@ -1,7 +1,22 @@
 import { twMerge } from 'tailwind-merge';
 
+import { type EnrichedEntry, type LibrarySort } from '~/lib/types';
+
 export function tw(...classes: (string | false | null | undefined)[]) {
   return twMerge(classes.filter(Boolean).join(' '));
+}
+
+export function compareLibraries(a: EnrichedEntry, b: EnrichedEntry, sort: LibrarySort): number {
+  switch (sort) {
+    case 'updated':
+      return Date.parse(b.updatedAt) - Date.parse(a.updatedAt);
+    case 'added':
+      return Date.parse(b.createdAt) - Date.parse(a.createdAt);
+    case 'downloads':
+      return (b.npmDownloads?.lastMonth ?? 0) - (a.npmDownloads?.lastMonth ?? 0);
+    case 'stars':
+      return b.stars - a.stars;
+  }
 }
 
 export function isRepositoryOrReadmeUrl(href: string, repositoryUrls: (string | undefined)[]) {

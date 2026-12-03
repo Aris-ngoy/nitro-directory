@@ -66,12 +66,17 @@ export default function Header({ query, onQueryChange }: Props) {
       </a>
       <div
         className={tw(
-          'group bg-paper-raised border-rule text-muted flex h-10 w-full min-w-0 items-center gap-2 border px-3',
+          'group bg-paper-raised border-rule text-muted relative flex h-10 w-full min-w-0 items-center gap-2 border px-2.5',
+          'hover:border-pencil/50 hover:focus-within:border-pencil',
           'focus-within:border-pencil',
           'max-lg:col-span-2 max-lg:row-start-2 max-sm:h-9 max-sm:px-2'
         )}>
-        <label className="flex min-w-0 flex-1 items-center gap-2">
-          <MagnifyingGlassIcon size={16} className="group-focus-within:text-pencil shrink-0" aria-hidden="true" />
+        <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
+          <MagnifyingGlassIcon
+            size={16}
+            className="group-focus-within:text-pencil pointer-events-none shrink-0"
+            aria-hidden="true"
+          />
           <input
             ref={searchInputRef}
             type="search"
@@ -91,7 +96,11 @@ export default function Header({ query, onQueryChange }: Props) {
                 }
               }
             }}
-            className="package-search-input text-ink placeholder:text-muted min-w-0 flex-1 border-0 bg-transparent text-sm outline-none max-sm:text-xs"
+            className={tw(
+              'package-search-input text-ink absolute inset-0 min-w-0 flex-1 border-0 bg-transparent px-8.5 text-sm outline-none',
+              'placeholder:text-muted',
+              'max-sm:text-xs'
+            )}
           />
           {!query && shortcutModifier && (
             <span className="text-muted pointer-events-none inline-flex shrink-0 items-center gap-1 font-mono text-[10px] select-none group-focus-within:hidden max-sm:hidden">
@@ -107,7 +116,7 @@ export default function Header({ query, onQueryChange }: Props) {
               <KeyboardShortcut>Esc</KeyboardShortcut>
             </span>
           )}
-        </label>
+        </div>
         {query && (
           <button
             type="button"
