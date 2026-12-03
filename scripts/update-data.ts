@@ -36,6 +36,17 @@ async function readChangedEntries(entries: DirectoryEntry[]): Promise<DirectoryE
     return entries;
   }
 
+  const pathResult = Bun.spawnSync(['git', 'ls-tree', '--name-only', baseSha, '--', 'nitroui-libraries.json5']);
+  if (pathResult.exitCode !== 0) {
+    throw new Error(
+      `Failed to inspect nitroui-libraries.json5 at ${baseSha}: ${new TextDecoder().decode(pathResult.stderr)}`
+    );
+  }
+
+  if (!new TextDecoder().decode(pathResult.stdout).trim()) {
+    return entries;
+  }
+
   const result = Bun.spawnSync(['git', 'show', `${baseSha}:nitroui-libraries.json5`]);
   if (result.exitCode !== 0) {
     throw new Error(`Failed to read nitroui-libraries.json5 at ${baseSha}: ${new TextDecoder().decode(result.stderr)}`);
