@@ -11,7 +11,7 @@ export default function Header() {
     <header
       id="top"
       className={tw(
-        'border-rule relative flex h-18 items-center justify-between border border-t-0',
+        'border-rule bg-paper/85 sticky top-0 z-30 flex h-18 items-center justify-between border border-t-0 backdrop-blur-md',
         'max-sm:h-15.5',
         CONTENT_WRAPPER_CLASSES
       )}>
