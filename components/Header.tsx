@@ -10,10 +10,10 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 import DirectoryLogo from '~/components/DirectoryLogo';
 import GridJoiner from '~/components/GridJoiner';
+import KeyboardShortcut from '~/components/KeyboardShortcut';
 import { CONTENT_WRAPPER_CLASSES, FOCUS_ACTIVE_CLASSES } from '~/lib/style';
 import { toggleTheme } from '~/lib/theme';
 import { tw } from '~/lib/utils';
-import KeyboardShortcut from '~/components/KeyboardShortcut';
 
 type Props = {
   query: string;
