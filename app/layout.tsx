@@ -22,6 +22,17 @@ const chivoMono = Chivo_Mono({
 export const metadata: Metadata = {
   title: 'NitroUI Directory',
   description: 'Browse open-source NitroUI packages and find the best ones for your current or next project',
+  metadataBase: new URL('https://nitro.directory'),
+  openGraph: {
+    title: 'NitroUI Directory',
+    description: 'Browse open-source NitroUI packages and find the best ones for your current or next project',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'NitroUI Directory',
+    description: 'Browse open-source NitroUI packages and find the best ones for your current or next project',
+  },
   icons: {
     icon: './favicon.svg',
   },
