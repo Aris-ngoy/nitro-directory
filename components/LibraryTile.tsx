@@ -7,9 +7,9 @@ import {
   StarIcon,
 } from '@phosphor-icons/react/ssr';
 
+import ExternalLink from '~/components/ExternalLink';
 import LibraryBadge from '~/components/LibraryBadge';
-import { FOCUS_ACTIVE_CLASSES } from '~/lib/style';
-import { type EnrichedEntry, LibraryMetric } from '~/lib/types';
+import { type EnrichedEntry, type LibraryMetric } from '~/lib/types';
 import { tw } from '~/lib/utils';
 
 const countFormatter = new Intl.NumberFormat('en-US');
@@ -57,20 +57,13 @@ export default function LibraryTile({ library }: Props) {
       <div className="flex min-w-0 flex-col gap-3 px-5 py-4 max-sm:px-4 max-sm:py-3">
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
           <h3 className="font-serif text-lg leading-tight font-medium">
-            <a
+            <ExternalLink
               href={library.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Open ${name} on GitHub`}
-              className={tw(
-                'decoration-pencil-muted inline-flex items-center gap-2 rounded-sm underline underline-offset-2 transition-colors',
-                'hover:decoration-pencil',
-                FOCUS_ACTIVE_CLASSES,
-                'focus-visible:outline-offset-2'
-              )}>
+              ariaLabel={`Open ${name} on GitHub`}
+              className="inline-flex items-center gap-2">
               <span className="break-all">{name}</span>
               <GithubLogoIcon size={16} className="text-muted shrink-0" aria-hidden="true" />
-            </a>
+            </ExternalLink>
           </h3>
           {library.version && (
             <>
@@ -101,19 +94,12 @@ export default function LibraryTile({ library }: Props) {
               </dt>
               <dd className={tw('text-ink text-sm font-medium tabular-nums', metric.small && 'text-xs')}>
                 {metric.href ? (
-                  <a
+                  <ExternalLink
                     href={metric.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`View ${name} on npm`}
-                    className={tw(
-                      'decoration-pencil-muted inline-flex items-center gap-1 rounded-sm underline underline-offset-2 transition-colors',
-                      'hover:decoration-pencil',
-                      FOCUS_ACTIVE_CLASSES,
-                      'focus-visible:outline-offset-2'
-                    )}>
+                    ariaLabel={`View ${name} on npm`}
+                    className="inline-flex items-center gap-1">
                     {metric.value}
-                  </a>
+                  </ExternalLink>
                 ) : (
                   metric.value
                 )}
