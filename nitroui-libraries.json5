@@ -40,7 +40,8 @@
     android: true,
   },
   {
-    githubUrl: 'https://github.com/DewXIT/nitro-ui-haptics',
+    githubUrl: 'https://github.com/DewXIT/nitro-ui-haptics/tree/main/package',
+    npmPkg: 'nitro-ui-haptics',
     ios: true,
     android: true,
   },
@@ -55,7 +56,8 @@
     android: true,
   },
   {
-    githubUrl: 'https://github.com/DewXIT/nitro-ui-share',
+    githubUrl: 'https://github.com/DewXIT/nitro-ui-share/tree/main/package',
+    npmPkg: 'nitro-ui-share',
     ios: true,
     android: true,
   },
@@ -75,7 +77,8 @@
     android: true,
   },
   {
-    githubUrl: 'https://github.com/DewXIT/nitro-ui-clipboard',
+    githubUrl: 'https://github.com/DewXIT/nitro-ui-clipboard/tree/main/package',
+    npmPkg: 'nitro-ui-clipboard',
     ios: true,
     android: true,
   },
