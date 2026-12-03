@@ -1,5 +1,6 @@
 'use client';
 
+import { SortAscendingIcon, SortDescendingIcon } from '@phosphor-icons/react/ssr';
 import { useState } from 'react';
 import useSWR from 'swr';
 
@@ -8,9 +9,8 @@ import LibraryTile from '~/components/LibraryTile';
 import Select, { type SelectOption } from '~/components/Select';
 import { FOCUS_ACTIVE_CLASSES } from '~/lib/style';
 import { type EnrichedEntry, type LibrarySort } from '~/lib/types';
-import { compareLibraries, tw } from '~/lib/utils';
+import { compareLibraries, countFormatter, tw } from '~/lib/utils';
 
-const countFormatter = new Intl.NumberFormat('en-US');
 const sortOptions: readonly SelectOption<LibrarySort>[] = [
   { value: 'updated', label: 'Recently updated' },
   { value: 'added', label: 'Recently added' },
@@ -25,6 +25,7 @@ type Props = {
 
 export default function LibrariesList({ query, onQueryChange }: Props) {
   const [sort, setSort] = useState<LibrarySort>('updated');
+  const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('desc');
   const {
     data: libraries,
     error,
@@ -50,7 +51,7 @@ export default function LibrariesList({ query, onQueryChange }: Props) {
         .filter((value): value is string => typeof value === 'string')
         .some(value => value.toLowerCase().includes(normalizedQuery));
     })
-    .sort((a, b) => compareLibraries(a, b, sort));
+    .sort((a, b) => compareLibraries(a, b, sort) * (sortDirection === 'asc' ? -1 : 1));
   const filteredCount = filteredLibraries?.length ?? 0;
 
   return (
@@ -76,11 +77,28 @@ export default function LibrariesList({ query, onQueryChange }: Props) {
             </p>
           </div>
         </div>
-        <div className="min-w-44">
-          <span id="libraries-sort-label" className="sr-only">
-            Sort packages
-          </span>
-          <Select labelledBy="libraries-sort-label" options={sortOptions} value={sort} onChange={setSort} />
+        <div className="flex items-center gap-2.5 max-sm:min-w-full">
+          <div className="min-w-42 flex-1">
+            <span id="libraries-sort-label" className="sr-only">
+              Sort packages
+            </span>
+            <Select labelledBy="libraries-sort-label" options={sortOptions} value={sort} onChange={setSort} />
+          </div>
+          <button
+            type="button"
+            aria-label={`Sort ${sortDirection === 'asc' ? 'descending' : 'ascending'} (currently ${sortDirection})`}
+            onClick={() => setSortDirection(direction => (direction === 'asc' ? 'desc' : 'asc'))}
+            className={tw(
+              'border-rule bg-paper-raised text-muted flex size-9 shrink-0 cursor-pointer items-center justify-center border shadow-xs transition-[border]',
+              'hover:border-pencil/50',
+              FOCUS_ACTIVE_CLASSES
+            )}>
+            {sortDirection === 'asc' ? (
+              <SortDescendingIcon aria-hidden="true" size={16} />
+            ) : (
+              <SortAscendingIcon aria-hidden="true" size={16} />
+            )}
+          </button>
         </div>
       </div>
       {isLoading && !libraries ? (

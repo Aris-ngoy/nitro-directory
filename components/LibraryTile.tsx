@@ -11,13 +11,7 @@ import {
 import ExternalLink from '~/components/ExternalLink';
 import LibraryBadge from '~/components/LibraryBadge';
 import { type EnrichedEntry, type LibraryMetric } from '~/lib/types';
-import { isRepositoryOrReadmeUrl, tw } from '~/lib/utils';
-
-const countFormatter = new Intl.NumberFormat('en-US');
-const dateFormatter = new Intl.DateTimeFormat('en-US', {
-  dateStyle: 'medium',
-  timeZone: 'UTC',
-});
+import { countFormatter, dateFormatter, isRepositoryOrReadmeUrl, tw } from '~/lib/utils';
 
 type Props = {
   library: EnrichedEntry;
@@ -89,7 +83,7 @@ export default function LibraryTile({ library }: Props) {
           )}
           <div
             className={tw(
-              'text-muted ml-auto flex items-center gap-1 text-xs font-light',
+              'text-muted ml-auto flex items-center gap-1 self-start text-xs font-light',
               'max-sm:col-start-2 max-sm:row-start-1'
             )}>
             <time dateTime={library.updatedAt}>{dateFormatter.format(new Date(library.updatedAt))}</time>

@@ -59,7 +59,7 @@ export default function Header({ query, onQueryChange }: Props) {
         )}
         href="https://nitro.directory"
         aria-label="Nitro Directory">
-        <DirectoryLogo />
+        <DirectoryLogo className="max-sm:w-5" />
         <span>
           NitroUI <span className="text-muted">Directory</span>
         </span>

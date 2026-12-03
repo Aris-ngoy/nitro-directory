@@ -98,7 +98,7 @@ export default function Select<T extends string>({ disabled = false, labelledBy,
         disabled={disabled}
         className={tw(
           'border-rule bg-paper-raised text-ink flex h-9 w-full cursor-pointer items-center justify-between gap-2 border px-3 py-0 text-sm shadow-xs transition-[border] select-none',
-          'hover:border-pencil/50 disabled:cursor-not-allowed disabled:opacity-60 max-sm:h-11 max-sm:text-[12px]',
+          'hover:border-pencil/50 disabled:cursor-not-allowed disabled:opacity-60 max-sm:text-[12px]',
           FOCUS_ACTIVE_CLASSES
         )}
         {...getReferenceProps({
@@ -117,67 +117,65 @@ export default function Select<T extends string>({ disabled = false, labelledBy,
           size={14}
         />
       </button>
-      {open && (
-        <FloatingPortal>
-          <FloatingFocusManager
-            context={context}
-            disabled={!open}
-            modal={false}
-            initialFocus={activeIndex ?? 0}
-            returnFocus>
-            <div
-              ref={setFloating}
-              style={floatingStyles}
-              data-open={open}
-              aria-hidden={!open}
-              inert={!open}
-              className="select-list-wrapper border-rule bg-paper-raised z-20 overflow-hidden border p-1 shadow-lg focus:outline-0"
-              {...getFloatingProps({
-                id: listId,
-              })}>
-              <div className="scrollbar-thumb-muted max-h-90 scrollbar-thin scrollbar-track-transparent overflow-y-auto">
-                {options.map((option, index) => {
-                  const isActive = index === activeIndex;
-                  const isSelected = option.value === value;
+      <FloatingPortal>
+        <FloatingFocusManager
+          context={context}
+          disabled={!open}
+          modal={false}
+          initialFocus={activeIndex ?? 0}
+          returnFocus>
+          <div
+            ref={setFloating}
+            style={floatingStyles}
+            data-open={open}
+            aria-hidden={!open}
+            inert={!open}
+            className="select-list-wrapper border-rule bg-paper-raised z-20 overflow-hidden border p-1 shadow-lg focus:outline-0"
+            {...getFloatingProps({
+              id: listId,
+            })}>
+            <div className="scrollbar-thumb-muted max-h-90 scrollbar-thin scrollbar-track-transparent overflow-y-auto">
+              {options.map((option, index) => {
+                const isActive = index === activeIndex;
+                const isSelected = option.value === value;
 
-                  return (
-                    <button
-                      key={option.value}
-                      ref={node => {
-                        listRef.current[index] = node;
-                      }}
-                      type="button"
-                      className={tw(
-                        'flex w-full cursor-pointer items-center px-2.5 py-2 text-left text-sm transition-colors outline-none',
-                        option.disabled && 'text-muted/60 cursor-not-allowed',
-                        !option.disabled && isActive && 'bg-pencil/12 dark:bg-active',
-                        !option.disabled && isSelected
-                          ? 'text-pencil font-semibold'
-                          : !option.disabled && 'text-ink hover:bg-pencil/12 dark:hover:bg-active'
-                      )}
-                      tabIndex={isActive ? 0 : -1}
-                      disabled={option.disabled}
-                      {...getItemProps({
-                        'aria-selected': isSelected,
-                        onClick: () => {
-                          if (option.disabled) {
-                            return;
-                          }
-                          onChange(option.value);
-                          setNavigationActiveIndex(null);
-                          setOpen(false);
-                        },
-                        role: 'option',
-                      })}>
-                      <span className="truncate">{option.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
+                return (
+                  <button
+                    key={option.value}
+                    ref={node => {
+                      listRef.current[index] = node;
+                    }}
+                    type="button"
+                    className={tw(
+                      'flex w-full cursor-pointer items-center px-2.5 py-2 text-left text-sm transition-colors outline-none',
+                      option.disabled && 'text-muted/60 cursor-not-allowed',
+                      !option.disabled && isActive && 'bg-pencil/12 dark:bg-active',
+                      !option.disabled && isSelected
+                        ? 'text-pencil font-semibold'
+                        : !option.disabled && 'text-ink hover:bg-pencil/12 dark:hover:bg-active'
+                    )}
+                    tabIndex={isActive ? 0 : -1}
+                    disabled={option.disabled}
+                    {...getItemProps({
+                      'aria-selected': isSelected,
+                      onClick: () => {
+                        if (option.disabled) {
+                          return;
+                        }
+                        onChange(option.value);
+                        setNavigationActiveIndex(null);
+                        setOpen(false);
+                      },
+                      role: 'option',
+                    })}>
+                    <span className="truncate">{option.label}</span>
+                  </button>
+                );
+              })}
             </div>
-          </FloatingFocusManager>
-        </FloatingPortal>
-      )}
+          </div>
+        </FloatingFocusManager>
+      </FloatingPortal>
     </>
   );
 }

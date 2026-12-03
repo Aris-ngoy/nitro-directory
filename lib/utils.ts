@@ -2,6 +2,12 @@ import { twMerge } from 'tailwind-merge';
 
 import { type EnrichedEntry, type LibrarySort } from '~/lib/types';
 
+export const countFormatter = new Intl.NumberFormat('en-US');
+export const dateFormatter = new Intl.DateTimeFormat('en-US', {
+  dateStyle: 'medium',
+  timeZone: 'UTC',
+});
+
 export function tw(...classes: (string | false | null | undefined)[]) {
   return twMerge(classes.filter(Boolean).join(' '));
 }
