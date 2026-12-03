@@ -12,17 +12,17 @@
       "url": "git+https://github.com/margelo/nitro-ui.git",
       "directory": "packages/nitro-mmkv"
     },
-    "stars": 1442,
-    "forks": 40,
-    "openIssues": 317,
-    "watchers": 2,
+    "stars": 1453,
+    "forks": 44,
+    "openIssues": 332,
+    "watchers": 3,
     "createdAt": "2026-09-16T18:33:39Z",
-    "updatedAt": "2026-12-03T10:21:42Z",
-    "pushedAt": "2026-12-03T02:00:57Z",
+    "updatedAt": "2026-12-03T12:18:23Z",
+    "pushedAt": "2026-12-03T11:53:35Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 909,
-      "lastMonth": 909
+      "lastWeek": 2693,
+      "lastMonth": 2693
     }
   },
   {
@@ -38,17 +38,17 @@
       "url": "git+https://github.com/margelo/nitro-ui.git",
       "directory": "packages/nitro-networking"
     },
-    "stars": 1442,
-    "forks": 40,
-    "openIssues": 317,
-    "watchers": 2,
+    "stars": 1453,
+    "forks": 44,
+    "openIssues": 332,
+    "watchers": 3,
     "createdAt": "2026-09-16T18:33:39Z",
-    "updatedAt": "2026-12-03T10:21:42Z",
-    "pushedAt": "2026-12-03T02:00:57Z",
+    "updatedAt": "2026-12-03T12:18:23Z",
+    "pushedAt": "2026-12-03T11:53:35Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 1404,
-      "lastMonth": 1404
+      "lastWeek": 4660,
+      "lastMonth": 4660
     }
   },
   {
@@ -64,17 +64,17 @@
       "url": "git+https://github.com/margelo/nitro-ui.git",
       "directory": "packages/nitro-ffigen"
     },
-    "stars": 1442,
-    "forks": 40,
-    "openIssues": 317,
-    "watchers": 2,
+    "stars": 1453,
+    "forks": 44,
+    "openIssues": 332,
+    "watchers": 3,
     "createdAt": "2026-09-16T18:33:39Z",
-    "updatedAt": "2026-12-03T10:21:42Z",
-    "pushedAt": "2026-12-03T02:00:57Z",
+    "updatedAt": "2026-12-03T12:18:23Z",
+    "pushedAt": "2026-12-03T11:53:35Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 820,
-      "lastMonth": 820
+      "lastWeek": 1067,
+      "lastMonth": 1067
     }
   },
   {
@@ -89,17 +89,17 @@
       "url": "git+https://github.com/margelo/nitro-ui.git",
       "directory": "packages/nitro-ui-glass"
     },
-    "stars": 1442,
-    "forks": 40,
-    "openIssues": 317,
-    "watchers": 2,
+    "stars": 1453,
+    "forks": 44,
+    "openIssues": 332,
+    "watchers": 3,
     "createdAt": "2026-09-16T18:33:39Z",
-    "updatedAt": "2026-12-03T10:21:42Z",
-    "pushedAt": "2026-12-03T02:00:57Z",
+    "updatedAt": "2026-12-03T12:18:23Z",
+    "pushedAt": "2026-12-03T11:53:35Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 1083,
-      "lastMonth": 1083
+      "lastWeek": 3516,
+      "lastMonth": 3516
     }
   },
   {
@@ -125,8 +125,8 @@
     "pushedAt": "2026-12-02T21:52:22Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 54,
-      "lastMonth": 67
+      "lastWeek": 268,
+      "lastMonth": 281
     }
   },
   {
@@ -151,8 +151,8 @@
     "pushedAt": "2026-12-02T20:47:45Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 277,
-      "lastMonth": 277
+      "lastWeek": 1368,
+      "lastMonth": 1368
     }
   },
   {
@@ -177,7 +177,10 @@
     "updatedAt": "2026-12-02T16:06:27Z",
     "pushedAt": "2026-12-02T16:06:21Z",
     "archived": false,
-    "npmDownloads": null
+    "npmDownloads": {
+      "lastWeek": 277,
+      "lastMonth": 277
+    }
   },
   {
     "githubUrl": "https://github.com/DorianMazur/nitro-screen-choreography",
@@ -201,8 +204,8 @@
     "pushedAt": "2026-12-01T19:09:12Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 293,
-      "lastMonth": 293
+      "lastWeek": 329,
+      "lastMonth": 329
     }
   },
   {
@@ -245,7 +248,10 @@
     "updatedAt": "2026-12-03T01:23:00Z",
     "pushedAt": "2026-12-02T14:03:46Z",
     "archived": false,
-    "npmDownloads": null
+    "npmDownloads": {
+      "lastWeek": 274,
+      "lastMonth": 274
+    }
   },
   {
     "githubUrl": "https://github.com/trentiums/nitro-ui-permissions",
@@ -268,7 +274,10 @@
     "updatedAt": "2026-12-02T14:59:16Z",
     "pushedAt": "2026-12-02T15:00:46Z",
     "archived": false,
-    "npmDownloads": null
+    "npmDownloads": {
+      "lastWeek": 783,
+      "lastMonth": 783
+    }
   },
   {
     "githubUrl": "https://github.com/DewXIT/nitro-ui-share",
@@ -314,7 +323,10 @@
     "updatedAt": "2026-12-02T22:55:01Z",
     "pushedAt": "2026-12-02T09:46:04Z",
     "archived": false,
-    "npmDownloads": null
+    "npmDownloads": {
+      "lastWeek": 475,
+      "lastMonth": 475
+    }
   },
   {
     "githubUrl": "https://github.com/DorianMazur/nitro-motion",
@@ -337,7 +349,10 @@
     "updatedAt": "2026-12-02T10:42:03Z",
     "pushedAt": "2026-12-02T10:41:59Z",
     "archived": false,
-    "npmDownloads": null
+    "npmDownloads": {
+      "lastWeek": 290,
+      "lastMonth": 290
+    }
   },
   {
     "githubUrl": "https://github.com/DorianMazur/nitro-keychain",
@@ -361,8 +376,8 @@
     "pushedAt": "2026-12-02T15:17:18Z",
     "archived": false,
     "npmDownloads": {
-      "lastWeek": 304,
-      "lastMonth": 304
+      "lastWeek": 532,
+      "lastMonth": 532
     }
   },
   {
@@ -388,27 +403,31 @@
     "npmDownloads": null
   },
   {
-    "githubUrl": "https://github.com/callstack/nitro-ui-testing-library",
+    "githubUrl": "https://github.com/callstack/nitro-ui-testing-library/tree/main/packages/testing-library",
+    "npmPkg": "nitro-ui-testing-library",
     "ios": true,
     "android": true,
     "dev": true,
-    "npmPkg": "nitro-ui-testing-library",
     "version": "0.1.0",
     "description": "Testing Library for NitroUI apps, built on test-renderer.",
     "license": "MIT",
-    "homepage": "https://github.com/callstack/nitro-ui-testing-library#readme",
+    "homepage": "https://github.com/callstack/nitro-ui-testing-library/tree/main/packages/testing-library#readme",
     "repository": {
       "type": "git",
-      "url": "git+https://github.com/callstack/nitro-ui-testing-library.git"
+      "url": "git+https://github.com/callstack/nitro-ui-testing-library.git",
+      "directory": "packages/testing-library"
     },
     "stars": 2,
     "forks": 0,
-    "openIssues": 2,
+    "openIssues": 1,
     "watchers": 0,
     "createdAt": "2026-12-02T20:15:44Z",
     "updatedAt": "2026-12-02T23:05:28Z",
-    "pushedAt": "2026-12-03T08:36:20Z",
+    "pushedAt": "2026-12-03T10:41:10Z",
     "archived": false,
-    "npmDownloads": null
+    "npmDownloads": {
+      "lastWeek": 271,
+      "lastMonth": 271
+    }
   }
 ]

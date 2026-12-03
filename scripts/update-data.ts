@@ -1,14 +1,13 @@
-import {
-  DirectoryEntry,
-  DownloadsResponse,
-  EnrichedEntry,
-  GitHubContent,
-  GitHubRepository,
-  PackageMetadata,
-} from '~/lib/types';
+import { DirectoryEntry, EnrichedEntry, GitHubContent, GitHubRepository, PackageMetadata } from '~/lib/types';
 
 const inputPath = `${import.meta.dir}/../nitroui-libraries.json5`;
 const outputPath = `${import.meta.dir}/../public/data.json`;
+const npmBulkLimit = 128;
+const npmMaxAttempts = 4;
+
+type DownloadPeriod = 'last-week' | 'last-month';
+type NpmPackageDownload = { downloads?: number; error?: string } | null;
+type NpmDownloadsResponse = NpmPackageDownload | Record<string, NpmPackageDownload>;
 
 async function readEntries(): Promise<DirectoryEntry[]> {
   const parsed: unknown = Bun.JSON5.parse(await Bun.file(inputPath).text());
@@ -99,38 +98,121 @@ async function fetchPackageMetadata(
   return JSON.parse(Buffer.from(content.content, 'base64').toString('utf8'));
 }
 
-async function fetchDownloads(packageName: string, period: string): Promise<number | null> {
-  const encodedName = packageName
-    .split('/')
-    .map(segment => encodeURIComponent(segment))
-    .join('/');
-  const url = `https://api.npmjs.org/downloads/range/${period}/${encodedName}`;
-  const response = await fetch(url);
+function getNpmRetryDelay(response: Response, attempt: number): number {
+  const retryAfter = response.headers.get('retry-after');
+  let retryAfterMs = 0;
 
-  if (response.status === 404) {
+  if (retryAfter) {
+    const seconds = Number(retryAfter);
+    const retryAt = Date.parse(retryAfter);
+    retryAfterMs = Number.isFinite(seconds)
+      ? Math.max(0, seconds * 1000)
+      : Number.isNaN(retryAt)
+        ? 0
+        : Math.max(0, retryAt - Date.now());
+  }
+
+  return Math.max(retryAfterMs, 500 * 2 ** attempt) + Math.random() * 250;
+}
+
+async function fetchNpmJson<T>(url: string): Promise<T | null> {
+  for (let attempt = 0; attempt < npmMaxAttempts; attempt++) {
+    let response: Response;
+
+    try {
+      response = await fetch(url);
+    } catch (error) {
+      if (attempt === npmMaxAttempts - 1) {
+        throw new Error(`npm downloads request failed for ${url}`, { cause: error });
+      }
+
+      await Bun.sleep(500 * 2 ** attempt + Math.random() * 250);
+      continue;
+    }
+
+    if (response.status === 404) {
+      return null;
+    }
+
+    if (response.ok) {
+      return (await response.json()) as T;
+    }
+
+    const body = await response.text();
+    const retryable = response.status === 429 || response.status >= 500;
+
+    if (!retryable || attempt === npmMaxAttempts - 1) {
+      throw new Error(`Request failed (${response.status} ${response.statusText}) for ${url}: ${body}`);
+    }
+
+    await Bun.sleep(getNpmRetryDelay(response, attempt));
+  }
+
+  throw new Error(`npm downloads request exhausted retries for ${url}`);
+}
+
+function isNpmPackageDownload(response: NpmDownloadsResponse): response is Exclude<NpmPackageDownload, null> {
+  return response !== null && (typeof response.downloads === 'number' || typeof response.error === 'string');
+}
+
+function parseNpmDownloadCount(
+  response: NpmPackageDownload,
+  packageName: string,
+  period: DownloadPeriod
+): number | null {
+  if (response === null) {
     return null;
   }
 
-  if (!response.ok) {
-    const body = await response.text();
-    throw new Error(`Request failed (${response.status} ${response.statusText}) for ${url}: ${body}`);
+  if (typeof response.error === 'string') {
+    throw new Error(`npm downloads API could not find ${packageName}: ${response.error}`);
   }
 
-  const data = (await response.json()) as DownloadsResponse;
-
-  if (data.error) {
-    throw new Error(`npm downloads API could not find ${packageName}: ${data.error}`);
+  if (typeof response.downloads !== 'number') {
+    throw new Error(`npm downloads API returned no count for ${packageName} (${period})`);
   }
 
-  if (typeof data.downloads === 'number') {
-    return data.downloads;
+  return response.downloads;
+}
+
+async function fetchDownloads(packageNames: string[], period: DownloadPeriod): Promise<Map<string, number | null>> {
+  const uniqueNames = [...new Set(packageNames)];
+  const bulkNames = uniqueNames.filter(name => !name.includes('/'));
+  const individualNames = uniqueNames.filter(name => name.includes('/'));
+  const downloads = new Map<string, number | null>();
+
+  for (let offset = 0; offset < bulkNames.length; offset += npmBulkLimit) {
+    const batch = bulkNames.slice(offset, offset + npmBulkLimit);
+    const encodedNames = batch.map(encodeURIComponent).join(',');
+    const response = await fetchNpmJson<NpmDownloadsResponse>(
+      `https://api.npmjs.org/downloads/point/${period}/${encodedNames}`
+    );
+
+    for (const packageName of batch) {
+      if (response === null) {
+        downloads.set(packageName, null);
+      } else if (isNpmPackageDownload(response)) {
+        if (batch.length !== 1) {
+          throw new Error(`npm downloads API returned a single-package response for a batch (${period})`);
+        }
+
+        downloads.set(packageName, parseNpmDownloadCount(response, packageName, period));
+      } else if (packageName in response) {
+        downloads.set(packageName, parseNpmDownloadCount(response[packageName], packageName, period));
+      } else {
+        throw new Error(`npm downloads API returned no count for ${packageName} (${period})`);
+      }
+    }
   }
 
-  if (Array.isArray(data.downloads)) {
-    return data.downloads.reduce((sum, day) => sum + day.downloads, 0);
+  for (const packageName of individualNames) {
+    const response = await fetchNpmJson<NpmPackageDownload>(
+      `https://api.npmjs.org/downloads/point/${period}/${encodeURIComponent(packageName)}`
+    );
+    downloads.set(packageName, parseNpmDownloadCount(response, packageName, period));
   }
 
-  throw new Error(`npm downloads API returned no count for ${packageName}`);
+  return downloads;
 }
 
 async function enrichEntry(entry: DirectoryEntry): Promise<EnrichedEntry> {
@@ -140,18 +222,6 @@ async function enrichEntry(entry: DirectoryEntry): Promise<EnrichedEntry> {
     const repository = await fetchRepository(owner, repo);
     const packageMetadata = await fetchPackageMetadata(owner, repo, ref || repository.default_branch, packagePath);
     const npmPkg = typeof entry.npmPkg === 'string' ? entry.npmPkg : packageMetadata.name;
-
-    let npmDownloads: EnrichedEntry['npmDownloads'] | undefined;
-
-    if (npmPkg) {
-      const [lastWeek, lastMonth] = await Promise.all([
-        fetchDownloads(npmPkg, 'last-week'),
-        fetchDownloads(npmPkg, 'last-month'),
-      ]);
-      npmDownloads = lastWeek === null || lastMonth === null ? null : { lastWeek, lastMonth };
-    } else {
-      npmDownloads = null;
-    }
 
     return {
       ...entry,
@@ -169,7 +239,6 @@ async function enrichEntry(entry: DirectoryEntry): Promise<EnrichedEntry> {
       updatedAt: repository.updated_at,
       pushedAt: repository.pushed_at,
       archived: repository.archived,
-      npmDownloads,
     };
   } catch (error) {
     throw new Error(`Failed to update ${entry.githubUrl}: ${error instanceof Error ? error.message : String(error)}`, {
@@ -181,9 +250,23 @@ async function enrichEntry(entry: DirectoryEntry): Promise<EnrichedEntry> {
 async function main() {
   const entries = await readEntries();
   const enrichedEntries = await Promise.all(entries.map(enrichEntry));
+  const npmPackages = enrichedEntries.flatMap(entry => (entry.npmPkg ? [entry.npmPkg] : []));
+  const [lastWeekDownloads, lastMonthDownloads] = await Promise.all([
+    fetchDownloads(npmPackages, 'last-week'),
+    fetchDownloads(npmPackages, 'last-month'),
+  ]);
+  const outputEntries = enrichedEntries.map(entry => {
+    const lastWeek = entry.npmPkg ? (lastWeekDownloads.get(entry.npmPkg) ?? null) : null;
+    const lastMonth = entry.npmPkg ? (lastMonthDownloads.get(entry.npmPkg) ?? null) : null;
 
-  await Bun.write(outputPath, `${JSON.stringify(enrichedEntries, null, 2)}\n`);
-  console.log(`Updated ${outputPath} with ${enrichedEntries.length} entries.`);
+    return {
+      ...entry,
+      npmDownloads: lastWeek === null || lastMonth === null ? null : { lastWeek, lastMonth },
+    };
+  });
+
+  await Bun.write(outputPath, `${JSON.stringify(outputEntries, null, 2)}\n`);
+  console.log(`Updated ${outputPath} with ${outputEntries.length} entries.`);
 }
 
 await main();
