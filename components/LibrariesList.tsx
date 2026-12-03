@@ -10,7 +10,12 @@ import { tw } from '~/lib/utils';
 
 const countFormatter = new Intl.NumberFormat('en-US');
 
-export default function LibrariesList() {
+type Props = {
+  query: string;
+  onQueryChange: (query: string) => void;
+};
+
+export default function LibrariesList({ query, onQueryChange }: Props) {
   const {
     data: libraries,
     error,
@@ -25,6 +30,19 @@ export default function LibrariesList() {
 
     return response.json();
   });
+  const normalizedQuery = query.trim().toLowerCase();
+  const filteredLibraries = libraries
+    ?.filter(library => {
+      if (!normalizedQuery) {
+        return true;
+      }
+
+      return [library.npmPkg, library.githubUrl, library.description]
+        .filter((value): value is string => typeof value === 'string')
+        .some(value => value.toLowerCase().includes(normalizedQuery));
+    })
+    .sort((a, b) => (b.npmDownloads?.lastMonth ?? 0) - (a.npmDownloads?.lastMonth ?? 0));
+  const filteredCount = filteredLibraries?.length ?? 0;
 
   return (
     <section aria-labelledby="libraries-heading" className="px-8 py-6">
@@ -35,8 +53,8 @@ export default function LibrariesList() {
         <p className="text-muted text-sm">
           {libraries ? (
             <span className="font-light">
-              <span className="font-semibold">{countFormatter.format(libraries.length)}</span>{' '}
-              {libraries.length === 1 ? 'package' : 'packages'}
+              <span className="font-semibold">{countFormatter.format(filteredCount)}</span>{' '}
+              {filteredCount === 1 ? 'package' : 'packages'}
             </span>
           ) : error ? (
             'Unavailable'
@@ -62,11 +80,24 @@ export default function LibrariesList() {
             Retry
           </button>
         </div>
-      ) : libraries && libraries.length > 0 ? (
+      ) : filteredLibraries && filteredLibraries.length > 0 ? (
         <div className="grid gap-3.5">
-          {libraries.sort((a, b) => (b.npmDownloads?.lastMonth ?? 0) - (a.npmDownloads?.lastMonth ?? 0)).map(library => (
+          {filteredLibraries.map(library => (
             <LibraryTile key={library.githubUrl} library={library} />
           ))}
+        </div>
+      ) : libraries && libraries.length > 0 ? (
+        <div role="status" className="border-rule border px-4 py-6 text-center">
+          <p className="text-ink text-sm">No packages match “{query.trim()}”.</p>
+          <button
+            type="button"
+            onClick={() => onQueryChange('')}
+            className={tw(
+              'text-muted hover:text-pencil mt-2 rounded-sm text-sm underline underline-offset-4',
+              FOCUS_ACTIVE_CLASSES
+            )}>
+            Clear search
+          </button>
         </div>
       ) : (
         <p className="text-muted border-rule border px-4 py-6 text-center text-sm">

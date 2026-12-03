@@ -104,3 +104,10 @@ html {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Input overwrites */
+
+.package-search-input::-webkit-search-cancel-button,
+.package-search-input::-ms-clear {
+  display: none;
+}

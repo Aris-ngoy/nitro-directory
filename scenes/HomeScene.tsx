@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 import Footer from '~/components/Footer';
 import GridJoiner from '~/components/GridJoiner';
@@ -11,6 +11,8 @@ import { applyTheme } from '~/lib/theme';
 import { tw } from '~/lib/utils';
 
 export default function HomeScene() {
+  const [query, setQuery] = useState('');
+
   useEffect(() => {
     const root = document.documentElement;
     const colorScheme = window.matchMedia('(prefers-color-scheme: dark)');
@@ -28,9 +30,32 @@ export default function HomeScene() {
     return () => colorScheme.removeEventListener('change', syncSystemTheme);
   }, []);
 
+  useEffect(() => {
+    function syncQuery() {
+      setQuery(new URLSearchParams(window.location.search).get('q') ?? '');
+    }
+
+    syncQuery();
+    window.addEventListener('popstate', syncQuery);
+    return () => window.removeEventListener('popstate', syncQuery);
+  }, []);
+
+  function updateQuery(value: string) {
+    setQuery(value);
+
+    const url = new URL(window.location.href);
+    if (value.trim()) {
+      url.searchParams.set('q', value.trim());
+    } else {
+      url.searchParams.delete('q');
+    }
+
+    window.history.replaceState(null, '', url);
+  }
+
   return (
     <div className="flex min-h-screen flex-col">
-      <Header />
+      <Header query={query} onQueryChange={updateQuery} />
       <main className={tw('border-rule flex-1 border-x', CONTENT_WRAPPER_CLASSES, 'px-0')}>
         <section className="border-rule relative flex flex-col gap-1 border-b px-6 py-8 text-center">
           <h1 className="font-serif text-3xl font-medium">NitroUI packages registry</h1>
@@ -40,7 +65,7 @@ export default function HomeScene() {
           <GridJoiner className="bottom-0 left-0 -translate-x-1/2 translate-y-1/2" />
           <GridJoiner className="right-0 bottom-0 translate-x-1/2 translate-y-1/2" />
         </section>
-        <LibrariesList />
+        <LibrariesList query={query} onQueryChange={updateQuery} />
       </main>
       <Footer />
     </div>
