@@ -7,6 +7,7 @@ import useSWR from 'swr';
 import LibrariesSkeleton from '~/components/LibrariesSkeleton';
 import LibraryTile from '~/components/LibraryTile';
 import Select, { type SelectOption } from '~/components/Select';
+import Tooltip from '~/components/Tooltip';
 import { FOCUS_ACTIVE_CLASSES } from '~/lib/style';
 import { type EnrichedEntry, type LibrarySort } from '~/lib/types';
 import { compareLibraries, countFormatter, tw } from '~/lib/utils';
@@ -84,21 +85,23 @@ export default function LibrariesList({ query, onQueryChange }: Props) {
             </span>
             <Select labelledBy="libraries-sort-label" options={sortOptions} value={sort} onChange={setSort} />
           </div>
-          <button
-            type="button"
-            aria-label={`Sort ${sortDirection === 'asc' ? 'descending' : 'ascending'} (currently ${sortDirection})`}
-            onClick={() => setSortDirection(direction => (direction === 'asc' ? 'desc' : 'asc'))}
-            className={tw(
-              'border-rule bg-paper-raised text-muted flex size-9 shrink-0 cursor-pointer items-center justify-center border shadow-xs transition-[border]',
-              'hover:border-pencil/50',
-              FOCUS_ACTIVE_CLASSES
-            )}>
-            {sortDirection === 'asc' ? (
-              <SortDescendingIcon aria-hidden="true" size={16} />
-            ) : (
-              <SortAscendingIcon aria-hidden="true" size={16} />
-            )}
-          </button>
+          <Tooltip content="Toggle sort direction">
+            <button
+              type="button"
+              aria-label={`Sort ${sortDirection === 'asc' ? 'descending' : 'ascending'} (currently ${sortDirection})`}
+              onClick={() => setSortDirection(direction => (direction === 'asc' ? 'desc' : 'asc'))}
+              className={tw(
+                'border-rule bg-paper-raised text-muted flex size-9 shrink-0 cursor-pointer items-center justify-center border shadow-xs transition-[border]',
+                'hover:border-pencil/50',
+                FOCUS_ACTIVE_CLASSES
+              )}>
+              {sortDirection === 'asc' ? (
+                <SortDescendingIcon aria-hidden="true" size={16} />
+              ) : (
+                <SortAscendingIcon aria-hidden="true" size={16} />
+              )}
+            </button>
+          </Tooltip>
         </div>
       </div>
       {isLoading && !libraries ? (
