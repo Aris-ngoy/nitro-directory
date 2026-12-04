@@ -5,6 +5,7 @@ export type DirectoryEntry = {
   npmPkg?: string;
   ios?: boolean;
   android?: boolean;
+  macos?: boolean;
   dev?: boolean;
 };
 

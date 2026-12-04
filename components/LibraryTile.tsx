@@ -95,6 +95,7 @@ export default function LibraryTile({ library }: Props) {
         <div className="flex flex-wrap items-center gap-2">
           {library.android && <LibraryBadge label="Android" />}
           {library.ios && <LibraryBadge label="iOS" />}
+          {library.macos && <LibraryBadge label="macOS" />}
           {library.dev && <LibraryBadge label="Developer tool" />}
         </div>
         <p className="text-muted/60 text-sm leading-6">{library.description ?? 'No description provided yet.'}</p>
