@@ -218,4 +218,27 @@
     ios: true,
     android: true,
   },
+  {
+    githubUrl: 'https://github.com/gugell/app-kit/tree/main/packages/core',
+    npmPkg: '@gugell/nitro-ui-action-sheet',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/gugell/app-kit/tree/main/packages/share',
+    npmPkg: '@gugell/nitro-ui-action-sheet-share',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/gugell/app-kit/tree/main/packages/navigation',
+    npmPkg: '@gugell/nitro-ui-action-sheet-navigation',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/huytdps13400/nitro-ui-charts',
+    ios: true,
+    android: true,
+  },
 ]
