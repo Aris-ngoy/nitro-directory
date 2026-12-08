@@ -293,4 +293,9 @@
     android: true,
     dev: true,
   },
+  {
+    githubUrl: 'https://github.com/nhonn/nitro-local-auth/tree/master/packages/nitro-local-auth',
+    ios: true,
+    android: true,
+  },
 ]
