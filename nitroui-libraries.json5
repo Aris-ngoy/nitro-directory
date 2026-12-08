@@ -241,4 +241,10 @@
     ios: true,
     android: true,
   },
+  {
+    githubUrl: 'https://github.com/nhonn/nitro-device-info/tree/master/packages/nitro-device-info',
+    npmPkg: 'nitro-device-info',
+    ios: true,
+    android: true,
+  },
 ]
