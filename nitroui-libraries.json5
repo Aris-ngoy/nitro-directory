@@ -251,4 +251,9 @@
     ios: true,
     android: true,
   },
+  {
+    githubUrl: 'https://github.com/gerzonc/nitro-spline',
+    ios: true,
+    android: true,
+  },
 ]
