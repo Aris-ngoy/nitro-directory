@@ -272,4 +272,15 @@
     ios: true,
     android: true,
   },
+  {
+    githubUrl: 'https://github.com/gamitolab/nitro-ui-brownfield/tree/main/packages/nitro-ui-brownfield',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/gamitolab/nitro-ui-brownfield/tree/main/packages/nitro-ui-brownfield-cli',
+    ios: true,
+    android: true,
+    dev: true,
+  },
 ]
