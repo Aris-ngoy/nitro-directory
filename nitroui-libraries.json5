@@ -266,4 +266,10 @@
     ios: true,
     android: true,
   },
+  {
+    githubUrl: 'https://github.com/jonstuebe/nitro-ui-biometrics/tree/main/package',
+    npmPkg: 'nitro-ui-biometrics',
+    ios: true,
+    android: true,
+  },
 ]
