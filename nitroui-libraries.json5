@@ -100,11 +100,6 @@
     android: true,
   },
   {
-    githubUrl: 'https://github.com/Aris-ngoy/nitroui-libraries/tree/main/packages/nitro-ui-background-downloader',
-    ios: true,
-    android: true,
-  },
-  {
     githubUrl: 'https://github.com/nhonn/nitro-google-signin/tree/master/packages/nitro-google-signin',
     ios: true,
     android: true,
@@ -312,6 +307,11 @@
   {
     githubUrl: 'https://github.com/nhonn/nitro-ui-sketch/tree/master/packages/nitro-ui-sketch',
     npmPkg: 'nitro-ui-sketch',
+    ios: true,
+    android: true,
+  },
+  {
+    githubUrl: 'https://github.com/Aris-ngoy/nitroui-libraries/tree/main/packages/nitro-ui-background-downloader',
     ios: true,
     android: true,
   },
