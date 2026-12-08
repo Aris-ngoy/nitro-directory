@@ -261,4 +261,9 @@
     ios: true,
     android: true,
   },
+  {
+    githubUrl: 'https://github.com/ramssutharr/nitro-collapsible-tabs',
+    ios: true,
+    android: true,
+  },
 ]
